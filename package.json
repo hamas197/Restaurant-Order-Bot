@@ -1,0 +1,13 @@
+{
+  "name": "restaurant-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp ordering bot for restaurants (Meta Cloud API)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "axios": "^1.7.2"
+  }
+}
