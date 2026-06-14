@@ -89,6 +89,29 @@ function getReply(from, text) {
   return `Main aap ki madad kar sakta hun: "menu", order dena, ya "hours"/"location" poochein. Kya chahiye?`;
 }
 
+// ---------- Homepage ----------
+app.get("/", (req, res) => {
+  res.send(`<h2>Restaurant Order Bot is running ✅</h2><p>WhatsApp ordering assistant by Hammas Shah, Swat.</p>`);
+});
+
+// ---------- Privacy Policy (required by Meta to publish) ----------
+app.get("/privacy", (req, res) => {
+  res.send(`
+    <html><body style="font-family:sans-serif;max-width:600px;margin:40px auto;padding:20px">
+    <h1>Privacy Policy</h1>
+    <p><strong>Restaurant Order Bot</strong> — Last updated: June 2026</p>
+    <h2>What we collect</h2>
+    <p>When you message our WhatsApp bot, we receive your WhatsApp phone number and the messages you send. This is used only to process your order and reply to you.</p>
+    <h2>How we use your data</h2>
+    <p>Your phone number and messages are used solely to respond to your queries and take your food order. We do not sell, share, or store your data beyond the current conversation.</p>
+    <h2>Third parties</h2>
+    <p>This service uses Meta's WhatsApp Business API to deliver messages. Meta's own privacy policy applies to message delivery.</p>
+    <h2>Contact</h2>
+    <p>For any privacy concerns, contact us on WhatsApp or email.</p>
+    </body></html>
+  `);
+});
+
 // ---------- Webhook verification (required by Meta) ----------
 app.get("/webhook", (req, res) => {
   const mode = req.query["hub.mode"];
